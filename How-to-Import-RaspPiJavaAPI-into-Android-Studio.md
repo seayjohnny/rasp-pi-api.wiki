@@ -1,3 +1,4 @@
+## How to Import
 1. Go to File -> New -> Import Module
 2. Browse to the **rasp-pi-java-api** folder, click **OK**, then click **Finish**.
 3. In the **build.gradle** file for your main package, add `compile project(":rasp-pi-java-api")` to the dependencies.
@@ -14,8 +15,7 @@ dependencies {
 	compile project(":rasp-pi-java-api") // <-- Like this
 }
 ```
-
-***
+## Check Import
 To check if the module successfully imported, use: 
 ```java 
 import rasppi.api.*
