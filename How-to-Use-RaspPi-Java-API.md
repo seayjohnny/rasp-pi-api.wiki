@@ -33,34 +33,20 @@ To create a variable meant to be stored on the variable database simply, you can
 ``` java
 // Create a VariableObject without a name or value.
         VariableObject var1 = new VariableObject();
-        /*
-            var1:   id - null
-                    name - null
-                    type - null
-                    value - null
-         */
+        //var1 - id: null, name: null, type: null, value: null
 ```
 Initializing a variable without attributes will create a variable with **null** attributes. This is useful when attempting to load a variable that is already on the variable database. Note that the ***id*** and ***type*** cannot be set by the user. In order to get the VariableRegister() to assign an ID to the variable, the user must set a name to variable. For example, in the case above, our **var1** is initialized without a name, so it isn't assigned an ID. To give it an ID, we can simply give it a name by using **var1.setName("var1")**. Realizing that it doesn't have an ID as well, **var1** will ask the VariableRegister() to assign it one. Without an ID, the variable won't be stored in the variable database.
 ``` java
         // Create a VariableObject with a name.
         VariableObject var2 = new VariableObject("var2");
-        /*
-            var1:   id - [unique ID]
-                    name - "var2"
-                    type - null
-                    value - null
-         */
+        //var2 - id: [unique ID], name: "var2", type: null, value: null
 ```
 In the example above, **var2** is initialized with only a ***name***. Furthermore, because it is given a name, the VariableRegister() also assigns it a unique ID.
 ``` java
         // Create a VariableObject with a name and value.
         VariableObject var3 = new VariableObject("var2", 12);
-        /*
-            var1:   id - [unique ID]
-                    name - "var3"
-                    type - "integer"
-                    value - 12
-         */
+        //var3 - id: [unique ID], name: "var2", type: "integer", value: 12
+
 ```
 In the example above, **var3** is initialized with both a ***name*** and ***value***. Since it is given a name, it is assigned a unique ID. Also, because it was given a value, the type is set. Note, that whenever the value is changed, the type is automatically set to the value's type.
 
