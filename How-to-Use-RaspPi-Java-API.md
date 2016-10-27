@@ -2,7 +2,7 @@
 The RaspPi Java API is a basic collection of classes that handle HTTP requests being sent to a web server hosted on the Raspberry Pi. The API also contains a basic set of classes that stores the data sent back by the server into easy-to-understand objects.
 - [Variables]
     + [VariableObject()]
-    + [Variableregister()]
+    + [VariableRegister()]
     + [Creating a Variable]
     + [Updating a Variable on the Variable Database]
     + [Refreshing a Variable]
