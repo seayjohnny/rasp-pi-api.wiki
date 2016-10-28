@@ -14,7 +14,7 @@ The RaspPi Java API is a basic collection of classes that handle HTTP requests b
 Using the RaspPi Java API you can create, update, view, and remove variables stored in an SQL database on the Raspberry Pi.
 
 ##### VariableObject()
-A variable stored on the variable database hosted on the Pi has 4 attributes:
+A variable stored on the variable database hosted on the Pi has 5 attributes:
 - **id** (Integer) - A unique ID used to identify the variable.
 - **name** (String) - The name of the variable, exists for the ease of use for the developer.
 - **type** (String) - The variable's type. Currently, the only types supported are:
@@ -23,6 +23,11 @@ A variable stored on the variable database hosted on the Pi has 4 attributes:
     + String
     + Boolean
 - **value** (Object) - The variable's value.
+- **protection** (Integer) - The variable's level of protection.
+    + 0 means not protected. Can read, write to, and delete.
+    + 1 means loosely protected. Can read and write to, but not delete.
+    + 2 means strictly protected. Can read, but not write to nor delete.
+    + 3 means no access. Can't read, write to, or delete.
 
 ##### VariableRegister()
 The VariableRegister() handles the creation, retrieval, and removal of variables so that it can regulate the variable IDs, making sure each variable has a unique ID. Only one VariableRegister() exists, so multiple "instances" of the VariableRegister() are in fact the same instance with a different name. The VariableRegister() only handles the IDs of variables, not any of the attributes. The VariableRegister() stores local variable IDs in an ID Stack, which is simply a list of used IDs. The ID Stack contains only local variable IDs, so if there is a variable stored in the variable database that isn't used in the Java code, it isn't stored in the ID Stack.
