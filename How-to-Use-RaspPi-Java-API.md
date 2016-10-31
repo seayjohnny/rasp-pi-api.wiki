@@ -9,6 +9,8 @@ The RaspPi Java API is a basic collection of classes that handle HTTP requests b
     + [View Variable's Current Attributes on Variable Database]
     + [Load Variable into VariableObject()]
     + [Removing a Variable]
+- [DummyPi()]
+    + [DummyVariable()]
 
 ## Variables
 Using the RaspPi Java API you can create, update, view, and remove variables stored in an SQL database on the Raspberry Pi.
@@ -31,7 +33,7 @@ A variable stored on the variable database hosted on the Pi has 5 attributes:
 
 ##### VariableRegister()
 The VariableRegister() handles the creation, retrieval, and removal of variables so that it can regulate the variable IDs, making sure each variable has a unique ID. Only one VariableRegister() exists, so multiple "instances" of the VariableRegister() are in fact the same instance with a different name. The VariableRegister() only handles the IDs of variables, not any of the attributes. The VariableRegister() stores local variable IDs in an ID Stack, which is simply a list of used IDs. The ID Stack contains only local variable IDs, so if there is a variable stored in the variable database that isn't used in the Java code, it isn't stored in the ID Stack.
-- **IdStack** (List<Integer>) - A list of local variable IDs.
+- **IdStack** (List\<Integer\>) - A list of local variable IDs.
 
 ##### Creating a Variable
 To create a variable meant to be stored on the variable database simply, you can do the following:
@@ -146,8 +148,24 @@ In the example above, the user initializes an empty VariableObject(). Using an e
 ##### Removing a Variable
 In order to remove a variable from the variable database, it must be stored into a VariableObject(). Removing a variable is done by simply calling the **.remove()** method on a VariableObject(). This will remove remove the variable from the variable database, free it's variable ID, remove it from the ID Stack in the VariableRegister(), as well as set all of it's attributes to **null**. Essentially, it turns the VariableObject() into an empty one.
 
+## DummyPi
+The DummyPi() is a small class that holds an indexed collection of DummyVariable()'s, in an attempt to loosely simulate the variable database hosted an actually Rasberry Pi. If initialized, all requests normally sent to a Pi will be sent to the DummyPi() instead. This allows the user to run and test their code without the need to be connected to an actual Pi. To use the DummyPi(), simply call its **open()** method. Note that, much like the VariableRegister(), only one DummyPi() exists. So opening it multiple times is the same as opening it once.
+- **vars** (Map\<Integer, DummyVariable\>) - An indexed collection of DummyVariable()'s.
 
-
+```java
+        DummyPi.open(); // Tells API we are using DummyPi
+        VariableObject var1 = new VariableObject("var1", 24); // Instead of creating a new variable in the variable database, it is created in the DummyPi()
+        
+        var1.viewRemote(); // All VariableObject() methods still work
+        // var1 - id: 101 , name: "var1", type: "integer", value: 24
+```
+##### DummyVariable()
+The DummyVariable() is just a small class that has 5 atttributes. This class is meant to simulate a variable stored on the variable database. The DummyVariable() has no methods.
+- **ID** (Integer) - Variable id.
+- **NAME** (String) - Variable name.
+- **TYPE** (String) - Variable type.
+- **VALUE** (Object) - Variable value.
+- **PROTECTION** (Integer) - Variable protection.
 
 
 
@@ -159,4 +177,6 @@ In order to remove a variable from the variable database, it must be stored into
 [Refreshing a Variable]:<https://github.com/seayjohnny/rasp-pi-api/wiki/How-to-Use-RaspPi-Java-API/#refreshing-a-variable>
 [View Variable's Current Attributes on Variable Database]:<https://github.com/seayjohnny/rasp-pi-api/wiki/How-to-Use-RaspPi-Java-API/#view-variables-current-attributes-on-variable-database>
 [Load Variable into VariableObject()]:<https://github.com/seayjohnny/rasp-pi-api/wiki/How-to-Use-RaspPi-Java-API/#load-variable-into-variableobject>
+[DummyPi()]:<https://github.com/seayjohnny/rasp-pi-api/wiki/How-to-Use-RaspPi-Java-API/#dummypi>
+[DummyVariable()]:<https://github.com/seayjohnny/rasp-pi-api/wiki/How-to-Use-RaspPi-Java-API/#dummyvariable>
 [Removing a Variable]:<https://github.com/seayjohnny/rasp-pi-api/wiki/How-to-Use-RaspPi-Java-API/#removing-a-variable>
