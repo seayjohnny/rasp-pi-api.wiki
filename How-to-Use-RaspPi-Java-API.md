@@ -1,5 +1,5 @@
 # Description
-The RaspPi Java API is a basic collection of classes that handle communication to a Raspberry Pi. Currently, you can communicate through HTTP Bluetooth. The API also contains a basic set of classes that stores the data sent back by the server into easy-to-understand objects.
+The RaspPi Java API is a basic collection of classes that handle communication to a Raspberry Pi. Currently, you can communicate through HTTP or Bluetooth. The API also contains a basic set of classes that stores the data sent back by the server into easy-to-understand objects.
 - [Variables]
     + [VariableObject()]
     + [VariableRegister()]
